@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- this line makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Corner - Student Learning Resources</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="brand">
+      <h1>Study Corner</h1>
+      <p>Free learning resources for students</p>
+    </div>
+    <p class="header-note">Semester 1 &ndash; Week 1</p>
+  </header>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#video">Video Lesson</a></li>
+      <li><a href="#audio">Audio</a></li>
+      <li><a href="#news">Announcements</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== PAGE AREA: main + sidebar ========== -->
+  <div class="page">
+
+    <main>
+
+      <!-- Home / welcome -->
+      <section id="home">
+        <h2>Welcome to Study Corner</h2>
+        <figure>
+          <img src="images/banner.png" alt="A study desk with a laptop, a stack of books, a coffee mug, notebooks and a plant">
+          <figcaption>A good study space makes learning easier.</figcaption>
+        </figure>
+        <p>
+          Study Corner is a small website made for students. Here you can find
+          beginner courses, useful links, a short video lesson and some audio
+          tips to help you study.
+        </p>
+        <p>
+          If you are new to web development, start with the <a href="#courses">Courses</a>
+          section and work through them one at a time.
+        </p>
+      </section>
+
+      <!-- Courses -->
+      <section id="courses">
+        <h2>Courses</h2>
+
+        <div class="course-grid">
+
+          <!-- the first article is the wide one -->
+          <article class="course featured">
+            <img src="images/study-group.png" alt="A group of students sitting together in a library, studying and talking">
+            <div class="course-text">
+              <h3>Group Study Sessions</h3>
+              <p>
+                Join a weekly study group and work through problems with other
+                students. Everyone is welcome, no matter what level you are at.
+              </p>
+              <p><a href="#news">See the session times</a></p>
+            </div>
+          </article>
+
+          <article class="course">
+            <img src="images/html-course.png" alt="A laptop screen showing HTML code with a red HTML label">
+            <div class="course-text">
+              <h3>Intro to HTML</h3>
+              <p>Learn what tags and elements are and build your first web page.</p>
+              <ul>
+                <li>Headings and paragraphs</li>
+                <li>Links and images</li>
+                <li>Lists and tables</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course">
+            <img src="images/css-course.png" alt="A laptop with the word CSS on a blue screen">
+            <div class="course-text">
+              <h3>CSS Basics</h3>
+              <p>Make your pages look good using colours, fonts and layouts.</p>
+              <ul>
+                <li>Colours and fonts</li>
+                <li>Flexbox and Grid</li>
+                <li>Media queries</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course">
+            <img src="images/study-skills.png" alt="A student writing notes in a book next to a laptop in a library">
+            <div class="course-text">
+              <h3>Study Skills</h3>
+              <p>Simple habits that help you remember more and stress less.</p>
+              <ul>
+                <li>Taking good notes</li>
+                <li>Making a timetable</li>
+                <li>Revision tips</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources">
+        <h2>Useful Resources</h2>
+        <p>These websites are free and good for beginners.</p>
+
+        <div class="resource-list">
+          <article>
+            <h3>Reading and Tutorials</h3>
+            <ul>
+              <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a> &ndash; guides for HTML, CSS and JavaScript</li>
+              <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a> &ndash; short lessons with examples</li>
+              <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">Guide to Flexbox</a> &ndash; a picture guide to every flex property</li>
+            </ul>
+          </article>
+
+          <article>
+            <h3>Practice</h3>
+            <ol>
+              <li>Write a page about yourself using headings and a list.</li>
+              <li>Add an image with alt text.</li>
+              <li>Style the page with an external CSS file.</li>
+              <li>Make it work on a phone.</li>
+            </ol>
+          </article>
+
+          <article>
+            <h3>Tools</h3>
+            <ul>
+              <li><a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a></li>
+              <li><a href="https://git-scm.com/" target="_blank">Git</a></li>
+              <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Video -->
+      <section id="video">
+        <h2>Video Lesson: What is HTML?</h2>
+        <figure>
+          <video controls width="640">
+            <source src="media/intro-to-html.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>A short video explaining what HTML is (12 seconds).</figcaption>
+        </figure>
+        <p>
+          Press play to watch. After the video, try writing your own
+          <code>&lt;h1&gt;</code> heading in a new file.
+        </p>
+      </section>
+
+      <!-- Audio -->
+      <section id="audio">
+        <h2>Audio: Study Music</h2>
+        <p>Play this while you read or write code.</p>
+        <audio controls>
+          <source src="media/study-tips.mp3" type="audio/mpeg">
+          Your browser does not support the audio tag.
+        </audio>
+      </section>
+
+      <!-- Announcements -->
+      <section id="news">
+        <h2>Announcements</h2>
+
+        <article class="news-item">
+          <h3>Workshop 1 is open</h3>
+          <p>Build your first web page and upload it to the college server.</p>
+        </article>
+
+        <article class="news-item">
+          <h3>Study group starts Monday</h3>
+          <p>Meet in the library at 2 PM. Bring your laptop.</p>
+        </article>
+
+        <article class="news-item">
+          <h3>Library hours changed</h3>
+          <p>The library now closes at 7 PM on weekdays.</p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside>
+      <section class="side-box">
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="#courses">All courses</a></li>
+          <li><a href="#resources">Websites to read</a></li>
+          <li><a href="#video">Watch the video</a></li>
+          <li><a href="#news">Latest news</a></li>
+        </ul>
+      </section>
+
+      <section class="side-box">
+        <h2>Deadlines</h2>
+        <ul>
+          <li>Workshop 1 &ndash; end of week 1</li>
+          <li>Quiz &ndash; week 3</li>
+          <li>Project &ndash; week 6</li>
+        </ul>
+      </section>
+
+      <section class="side-box">
+        <h2>Tip of the Week</h2>
+        <p>Study for 25 minutes, then take a 5 minute break. It helps you stay focused.</p>
+      </section>
+
+      <section class="side-box">
+        <h2>Topics</h2>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Git</li>
+          <li>Notes</li>
+          <li>Revision</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Study Corner</h3>
+        <p>A student project for 5CS045 Full Stack Web Development.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Email: student@example.com</p>
+        <p>Herald College Kathmandu</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Study Corner. Made for a college workshop.</p>
+  </footer>
+
+</body>
+</html>
