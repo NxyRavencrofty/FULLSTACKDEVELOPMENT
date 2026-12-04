@@ -10,7 +10,7 @@
 
 <body>
 
-  <!-- ========== HEADER ========== -->
+  
   <header class="site-header">
     <div class="brand">
       <h1>Study Corner</h1>
@@ -19,7 +19,7 @@
     <p class="header-note">Semester 1 &ndash; Week 1</p>
   </header>
 
-  <!-- ========== NAVIGATION ========== -->
+  
   <nav class="main-nav">
     <ul>
       <li><a href="#home">Home</a></li>
@@ -31,7 +31,7 @@
     </ul>
   </nav>
 
-  <!-- ========== PAGE AREA: main + sidebar ========== -->
+ 
   <div class="page">
 
     <main>
@@ -54,7 +54,7 @@
         </p>
       </section>
 
-      <!-- Courses -->
+      
       <section id="courses">
         <h2>Courses</h2>
 
@@ -153,18 +153,33 @@
 
       <!-- Video -->
       <section id="video">
-        <h2>Video Lesson: What is HTML?</h2>
+        <h2>Video Lesson: HTML for Beginners</h2>
+        <p>
+          This is a free YouTube playlist with 34 lessons that teach HTML from
+          the start. Use the playlist button inside the player to pick a lesson.
+        </p>
+
+        <figure>
+          <iframe
+            class="youtube-player"
+            src="https://www.youtube.com/embed/videoseries?list=PL724pdDXl9Q1KxL7dQ6HlyjO7tbJzfh5f"
+            title="HTML Free Course - HTML Tutorial for Beginners (Hindi)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <figcaption>HTML Free Course by Programming GuruJi (in Hindi).</figcaption>
+        </figure>
+
+        <!-- the guideline asks for an HTML5 video tag, so this small one stays -->
+        <h3>Quick Intro Clip</h3>
         <figure>
           <video controls width="640">
             <source src="media/intro-to-html.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
-          <figcaption>A short video explaining what HTML is (12 seconds).</figcaption>
+          <figcaption>A short clip explaining what HTML is (12 seconds).</figcaption>
         </figure>
-        <p>
-          Press play to watch. After the video, try writing your own
-          <code>&lt;h1&gt;</code> heading in a new file.
-        </p>
       </section>
 
       <!-- Audio -->
@@ -244,7 +259,7 @@
     <div class="footer-grid">
       <div>
         <h3>Study Corner</h3>
-        <p>A student project for 5CS045 Full Stack Web Development.</p>
+        
       </div>
       <div>
         <h3>Pages</h3>
@@ -256,11 +271,11 @@
       </div>
       <div>
         <h3>Contact</h3>
-        <p>Email: student@example.com</p>
+        <p>Email:np03cs4a250129@herald.edu.np</p>
         <p>Herald College Kathmandu</p>
       </div>
     </div>
-    <p class="copyright">&copy; 2026 Study Corner. Made for a college workshop.</p>
+    
   </footer>
 
 </body>
