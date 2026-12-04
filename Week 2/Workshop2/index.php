@@ -90,7 +90,7 @@
 
     <main>
 
-      <!-- Home / welcome -->
+      
       <section id="home">
         <h2>Welcome to Study Corner</h2>
         <figure>
@@ -108,7 +108,7 @@
         </p>
       </section>
 
-      <!-- All courses -->
+      
       <section id="courses">
         <h2>Courses</h2>
 
@@ -129,7 +129,7 @@
         </div>
       </section>
 
-      <!-- Beginner courses (array_filter is inside getCoursesByLevel) -->
+      
       <section id="beginner">
         <h2>Beginner Courses</h2>
         <p>New to this? Start here. These courses are all at Beginner level.</p>
@@ -151,7 +151,7 @@
         </div>
       </section>
 
-      <!-- Course at a glance (array_map and array_reduce are inside the functions) -->
+      
       <section id="glance">
         <h2>Course at a Glance</h2>
         <ul class="glance-list">
@@ -162,7 +162,7 @@
         <p class="total-time">Total study time: <?= formatDuration($totalWeeks) ?></p>
       </section>
 
-      <!-- Resources -->
+      
       <section id="resources">
         <h2>Useful Resources</h2>
         <p>These websites are free and good for beginners.</p>
@@ -198,7 +198,7 @@
         </div>
       </section>
 
-      <!-- Video (YouTube only) -->
+      
       <section id="video">
         <h2>Video Lesson: HTML for Beginners</h2>
         <p>
@@ -219,7 +219,7 @@
         </figure>
       </section>
 
-      <!-- Audio (sound only, the YouTube video stays hidden) -->
+      
       <section id="audio">
         <h2>Audio: Study Music</h2>
         <p>Play this while you read or write code. Only the sound plays, there is no video.</p>
@@ -237,12 +237,12 @@
         <script>
           var audioPlayer;
 
-          // load the YouTube player code
+          
           var ytScript = document.createElement("script");
           ytScript.src = "https://www.youtube.com/iframe_api";
           document.head.appendChild(ytScript);
 
-          // YouTube calls this function when it is ready
+          
           function onYouTubeIframeAPIReady() {
             audioPlayer = new YT.Player("audio-player", {
               height: "1",
@@ -263,7 +263,7 @@
 
     </main>
 
-    <!-- Sidebar -->
+    
     <aside>
       <section class="side-box">
         <h2>Quick Links</h2>
@@ -275,15 +275,7 @@
         </ul>
       </section>
 
-      <section class="side-box">
-        <h2>Deadlines</h2>
-        <ul>
-          <li>Workshop 2 &ndash; end of week 2</li>
-          <li>Quiz &ndash; week 3</li>
-          <li>Project &ndash; week 6</li>
-        </ul>
-      </section>
-
+      
       <section class="side-box">
         <h2>Tip of the Week</h2>
         <p>Study for 25 minutes, then take a 5 minute break. It helps you stay focused.</p>
