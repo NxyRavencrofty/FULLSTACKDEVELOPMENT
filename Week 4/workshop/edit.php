@@ -42,116 +42,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $weeksInput  = trim($_POST['weeks'] ?? '');
     $imageAlt    = trim($_POST['image_alt'] ?? '');
 
-    if ($title === '' || mb_strlen($title) > 100) {
-        $errors[] = 'Title is required (maximum 100 characters).';
+    // check the form
+    if ($title == "" || mb_strlen($title) > 100) {
+        $errors[] = "Please enter a title (max 100 letters).";
     }
-    if ($description === '' || mb_strlen($description) > 255) {
-        $errors[] = 'Description is required (maximum 255 characters).';
+    if ($description == "" || mb_strlen($description) > 255) {
+        $errors[] = "Please enter a description (max 255 letters).";
     }
     if (mb_strlen($imageAlt) > 255) {
-        $errors[] = 'Image description is too long (maximum 255 characters).';
+        $errors[] = "Image description is too long.";
     }
 
-    $weeks = filter_var($weeksInput, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 52]]);
-    if ($weeks === false) {
-        $errors[] = 'Length must be a whole number from 1 to 52.';
+    $weeks = (int) $weeksInput;
+    if ($weeks < 1 || $weeks > 52) {
+        $errors[] = "Weeks must be between 1 and 52.";
     }
 
-    $levelId = filter_var($levelInput, FILTER_VALIDATE_INT);
-    if ($levelId === false) {
-        $errors[] = 'Please choose a level.';
-    } else {
-        $check = $pdo->prepare('SELECT COUNT(*) FROM Levels WHERE LevelID = :id');
-        $check->execute(['id' => $levelId]);
-        if ((int) $check->fetchColumn() === 0) {
-            $errors[] = 'That level does not exist.';
-        }
+    // make sure the level is really in the table
+    $levelId = (int) $levelInput;
+    $check = $pdo->prepare("SELECT LevelID FROM Levels WHERE LevelID = ?");
+    $check->execute([$levelId]);
+    if (!$check->fetch()) {
+        $errors[] = "Please choose a level.";
     }
 
-    // Secure image upload
-    $maxSize = 2 * 1024 * 1024; // 2 MB
-    $allowed = [
-        'image/jpeg' => 'jpg',
-        'image/png'  => 'png',
-        'image/webp' => 'webp',
-    ];
+    // was a picture chosen?
+    $hasFile = isset($_FILES["file"]) && $_FILES["file"]["error"] != UPLOAD_ERR_NO_FILE;
+    if (($hasFile || $hasImage) && $imageAlt == "") {
+        $errors[] = "Please describe the image.";
+    }
+
+    // a very big file makes the whole form arrive empty
+    if (empty($_POST)) {
+        $errors = ["The file is too large."];
+    }
+
     $imageFile = null;
-    $imagePath = null;
-    $mime = null;
-
-    $file = $_FILES['file'] ?? null;
-    $newFileChosen = $file !== null && $file['error'] !== UPLOAD_ERR_NO_FILE;
-
-    // An image (old or new) needs a description
-    if (($newFileChosen || $hasImage) && $imageAlt === '') {
-        $errors[] = 'Please describe the image (alt text).';
+    if (empty($errors) && $hasFile) {
+        $imageFile = uploadImage($_FILES["file"], $errors);
     }
 
-    if ($newFileChosen) {
-        if ($file['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'The upload failed. Please try again.';
-        } elseif ($file['size'] > $maxSize) {
-            $errors[] = 'File is too large (maximum 2 MB).';
-        } else {
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $mime = $finfo->file($file['tmp_name']);
-            if (!isset($allowed[$mime])) {
-                $errors[] = 'Only JPG, PNG or WEBP images are allowed.';
-                $mime = null;
-            }
-        }
-    }
-
-    if (!$errors && $mime !== null) {
-        $imageFile = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
-        $imagePath = __DIR__ . '/uploads/' . $imageFile;
-        if (!move_uploaded_file($file['tmp_name'], $imagePath)) {
-            $errors[] = 'The image could not be saved.';
-            $imageFile = null;
-            $imagePath = null;
-        }
-    }
-
-    // Save to the database
-    if (!$errors) {
+    // save the changes
+    if (empty($errors)) {
+        // if there is no new picture, COALESCE keeps the old one
+        $sql = "UPDATE Courses SET Title = ?, Description = ?, AltText = ?,
+                DurationWeeks = ?, LevelID = ?, ImageFile = COALESCE(?, ImageFile)
+                WHERE CourseID = ?";
         try {
-            $stmt = $pdo->prepare(
-                'UPDATE Courses
-                 SET Title = :title,
-                     Description = :description,
-                     AltText = :alt,
-                     DurationWeeks = :weeks,
-                     LevelID = :level,
-                     ImageFile = COALESCE(:image, ImageFile)
-                 WHERE CourseID = :id'
-            );
-            $stmt->execute([
-                'title'       => $title,
-                'description' => $description,
-                'alt'         => $imageAlt !== '' ? $imageAlt : null,
-                'weeks'       => $weeks,
-                'level'       => $levelId,
-                'image'       => $imageFile,  // NULL keeps the current image
-                'id'          => $id,
-            ]);
-
-            // Remove the old uploaded file after the new one is saved
-            if ($imageFile !== null && !empty($record['ImageFile'])) {
-                $oldPath = __DIR__ . '/uploads/' . basename($record['ImageFile']);
-                if (is_file($oldPath)) {
-                    unlink($oldPath);
-                }
-            }
-
-            header('Location: index.php');
-            exit;
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$title, $description, $imageAlt, $weeks, $levelId, $imageFile, $id]);
         } catch (PDOException $e) {
-            if ($imagePath !== null && is_file($imagePath)) {
-                unlink($imagePath);
-            }
             error_log($e->getMessage());
-            $errors[] = 'The record could not be saved. Please try again.';
+            $errors[] = "Could not save the course. Open check.php to find the problem.";
         }
+    }
+
+    // only continue if the save worked
+    if (empty($errors)) {
+        // delete the old picture
+        if ($imageFile && !empty($record["ImageFile"])) {
+            $old = __DIR__ . "/uploads/" . basename($record["ImageFile"]);
+            if (is_file($old)) {
+                unlink($old);
+            }
+        }
+
+        header("Location: index.php");
+        exit;
     }
 }
 

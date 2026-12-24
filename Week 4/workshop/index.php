@@ -9,7 +9,7 @@ if ($filter === false || $filter < 1) {
     $filter = '';
 }
 $page    = max(1, (int) ($_GET['page'] ?? 1));
-$perPage = 3; // change to 10 when you have more courses
+$perPage = 3; 
 
 // 2. Build the WHERE part
 $where  = [];
@@ -27,12 +27,12 @@ if ($filter !== '') {
 $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
 $fromSql  = ' FROM Courses c INNER JOIN Levels l ON c.LevelID = l.LevelID';
 
-// The same columns are used for every list of courses
+
 $columns = 'c.CourseID, c.Title AS title, c.Description AS description,
             c.ImagePath AS imagepath, c.ImageFile AS imagefile, c.AltText AS alt,
             c.DurationWeeks AS weeks, l.LevelName AS level';
 
-// 3. Count the records and work out the pages
+
 $count = $pdo->prepare('SELECT COUNT(*)' . $fromSql . $whereSql);
 $count->execute($params);
 $totalRecords = (int) $count->fetchColumn();
@@ -40,7 +40,7 @@ $totalPages   = max(1, (int) ceil($totalRecords / $perPage));
 $page         = min($page, $totalPages);
 $offset       = ($page - 1) * $perPage;
 
-// 4. Get the courses for this page
+
 $sql = 'SELECT ' . $columns . $fromSql . $whereSql
      . ' ORDER BY c.CourseID DESC LIMIT :limit OFFSET :offset';
 $stmt = $pdo->prepare($sql);
@@ -52,7 +52,7 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $rows = $stmt->fetchAll();
 
-// 5. All courses (for the Week 2 sections) and levels (for the filter)
+
 $stmt = $pdo->prepare('SELECT ' . $columns . $fromSql . ' ORDER BY c.CourseID');
 $stmt->execute();
 $allCourses = $stmt->fetchAll();
@@ -61,7 +61,6 @@ $stmt = $pdo->prepare('SELECT LevelID, LevelName FROM Levels ORDER BY LevelName'
 $stmt->execute();
 $levels = $stmt->fetchAll();
 
-// 6. The Week 2 functions now use the database data
 $beginnerCourses = getCoursesByLevel($allCourses, 'Beginner');
 $courseSummaries = getCourseSummaries($allCourses);
 $totalWeeks      = getTotalWeeks($allCourses);

@@ -1,4 +1,4 @@
-/* ===== Basics ===== */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,22 +6,22 @@
 }
 
 body {
-  font-family: "Trebuchet MS", Verdana, sans-serif;
-  font-size: 16px;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 15px;
   line-height: 1.65;
   color: #222;
-  background-color: #fafaf7;
+  background-color: #fdfcf8;
 }
 
 img,
 video {
-  max-width: 100%;      /* images never get wider than the screen */
+  max-width: 100%;     
   height: auto;
   display: block;
 }
 
 a {
-  color: #1f5c3a;
+  color: #2b5c99;
 }
 
 a:hover {
@@ -33,14 +33,14 @@ h2 {
   font-size: 28px;
   font-weight: normal;
   margin-bottom: 12px;
-  color: #17382a;
+  color: #1e3357;
 }
 
 h3 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   margin-bottom: 6px;
-  color: #17382a;
+  color: #1e3357;
 }
 
 p {
@@ -55,9 +55,9 @@ ol {
 }
 
 
-/* ===== Header (Flexbox) ===== */
+
 .site-header {
-  background-color: #1f4d36;
+  background-color: #2b4c7e;
   color: white;
   padding: 30px 40px 24px 40px;
 
@@ -81,11 +81,11 @@ ol {
 
 .header-note {
   font-size: 14px;
-  color: #cfe3d6;
+  color: #d6e2f3;
 }
 
 
-/* ===== Navigation (Flexbox) ===== */
+
 .main-nav {
   border-bottom: 1px solid #d4d8cf;
 }
@@ -129,12 +129,12 @@ ol {
   gap: 50px;
 }
 
-/* order: -1 pushes the sidebar to the first column */
+
 aside {
   order: -1;
 }
 
-/* sections are just open space with a line between them, no boxes */
+
 main section {
   padding: 0 0 36px 0;
   margin-bottom: 36px;
@@ -159,14 +159,14 @@ figcaption {
 }
 
 
-/* ===== Course cards (CSS Grid) ===== */
+
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px 24px;
 }
 
-/* no border or background on the card, just picture and text */
+
 .course img {
   width: 100%;
   height: 150px;
@@ -193,12 +193,12 @@ figcaption {
 }
 
 .course-tags span:first-child {
-  color: #1f5c3a;
+  color: #2b5c99;
   font-weight: bold;
 }
 
 
-/* ===== Course at a glance ===== */
+
 .glance-list {
   margin-left: 0;
   list-style: none;
@@ -219,7 +219,7 @@ figcaption {
 }
 
 
-/* ===== Resources (Flexbox) ===== */
+
 .resource-list {
   display: flex;
   flex-direction: row;
@@ -228,12 +228,12 @@ figcaption {
 }
 
 .resource-list article {
-  flex: 1 1 220px;       /* grow, shrink, start at 220px wide */
+  flex: 1 1 220px;       
 }
 
 .resource-list h3 {
   padding-bottom: 4px;
-  border-bottom: 1px solid #1f4d36;
+  border-bottom: 1px solid #2b4c7e;
   margin-bottom: 10px;
 }
 
@@ -242,9 +242,8 @@ figcaption {
 }
 
 
-/* ===== Video and audio ===== */
 
-/* the YouTube player keeps a wide 16:9 shape on every screen */
+
 .youtube-player {
   width: 100%;
   max-width: 640px;
@@ -265,7 +264,7 @@ audio {
 }
 
 
-/* ===== Announcements ===== */
+
 .news-item {
   margin-bottom: 16px;
 }
@@ -283,8 +282,7 @@ audio {
 }
 
 
-/* ===== Sidebar ===== */
-/* plain text with one thin line down the side, no coloured boxes */
+
 aside {
   border-right: 1px solid #d4d8cf;
   padding-right: 24px;
@@ -312,7 +310,7 @@ aside p {
   font-size: 14px;
 }
 
-/* topics use flexbox too */
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -320,7 +318,7 @@ aside p {
 }
 
 .tags li {
-  color: #1f5c3a;
+  color: #2b5c99;
   font-size: 14px;
 }
 
@@ -332,8 +330,8 @@ aside p {
 
 /* ===== Footer (CSS Grid) ===== */
 .site-footer {
-  background-color: #17382a;
-  color: #e6efe9;
+  background-color: #1e3357;
+  color: #e8eef7;
   padding: 35px 20px 20px 20px;
   margin-top: 40px;
 }
@@ -365,7 +363,7 @@ aside p {
   font-size: 13px;
   margin-top: 25px;
   padding-top: 12px;
-  border-top: 1px solid #3f6a53;
+  border-top: 1px solid #4a6590;
 }
 
 
@@ -468,7 +466,7 @@ aside p {
 
 /* ===== Week 4: buttons ===== */
 button {
-  background-color: #1f4d36;
+  background-color: #2b4c7e;
   color: white;
   border: none;
   padding: 9px 18px;
@@ -584,7 +582,19 @@ form label + textarea {
 }
 
 .pagination .current {
-  background-color: #1f4d36;
-  border-color: #1f4d36;
+  background-color: #2b4c7e;
+  border-color: #2b4c7e;
   color: white;
+}
+
+/* boxes around the course cards */
+.course {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.course-text {
+  padding: 10px 12px 12px;
 }
