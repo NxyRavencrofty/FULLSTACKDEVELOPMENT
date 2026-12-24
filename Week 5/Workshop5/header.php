@@ -15,7 +15,7 @@
       <h1>Study Corner</h1>
       <p>Free learning resources for students</p>
     </div>
-    <p class="header-note">Semester 1 &ndash; Week 5</p>
+    <p class="header-note"> Study&ndash;Hard </p>
   </header>
 
   <nav class="main-nav">
