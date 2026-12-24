@@ -1,0 +1,609 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #222;
+  background-color: #fdfcf8;
+}
+
+img,
+video {
+  max-width: 100%;     
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #2b5c99;
+}
+
+a:hover {
+  color: #b5540a;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: normal;
+  margin-bottom: 12px;
+  color: #1e3357;
+}
+
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #1e3357;
+}
+
+p {
+  margin-bottom: 12px;
+  max-width: 65ch;      /* keeps lines easy to read */
+}
+
+ul,
+ol {
+  margin-left: 22px;
+  margin-bottom: 12px;
+}
+
+
+
+.site-header {
+  background-color: #2b4c7e;
+  color: white;
+  padding: 30px 40px 24px 40px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: normal;
+}
+
+.site-header p {
+  margin-bottom: 0;
+}
+
+.header-note {
+  font-size: 14px;
+  color: #d6e2f3;
+}
+
+
+
+.main-nav {
+  border-bottom: 1px solid #d4d8cf;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 20px;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px 22px;
+}
+
+.main-nav a {
+  display: block;
+  padding: 12px 0;
+  color: #333;
+  text-decoration: none;
+  font-weight: normal;
+}
+
+.main-nav a:hover {
+  color: #b5540a;
+  text-decoration: underline;
+}
+
+
+/* ===== Page layout: sidebar on the LEFT + main (CSS Grid) ===== */
+.page {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 50px;
+}
+
+
+aside {
+  order: -1;
+}
+
+
+main section {
+  padding: 0 0 36px 0;
+  margin-bottom: 36px;
+  border-bottom: 1px solid #d4d8cf;
+}
+
+main section:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+
+/* ===== Figures ===== */
+figure {
+  margin-bottom: 15px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: #666;
+  margin-top: 6px;
+}
+
+
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 24px;
+}
+
+
+.course img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.course-text {
+  padding-top: 10px;
+}
+
+.course-text p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* level and length shown as plain small text */
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 0;
+}
+
+.course-tags span:first-child {
+  color: #2b5c99;
+  font-weight: bold;
+}
+
+
+
+.glance-list {
+  margin-left: 0;
+  list-style: none;
+  margin-bottom: 18px;
+  max-width: 420px;
+}
+
+.glance-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid #e3e6df;
+}
+
+.total-time {
+  border-left: 4px solid #d98a2b;
+  padding-left: 14px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+
+
+.resource-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+}
+
+.resource-list article {
+  flex: 1 1 220px;       
+}
+
+.resource-list h3 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #2b4c7e;
+  margin-bottom: 10px;
+}
+
+.resource-list li {
+  margin-bottom: 8px;
+}
+
+
+
+
+.youtube-player {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  border: none;
+  background-color: black;
+}
+
+video {
+  width: 100%;
+  max-width: 640px;
+  background-color: black;
+}
+
+audio {
+  width: 100%;
+  max-width: 500px;
+}
+
+
+
+.news-item {
+  margin-bottom: 16px;
+}
+
+.news-item:last-child {
+  margin-bottom: 0;
+}
+
+.news-item h3 {
+  margin-bottom: 2px;
+}
+
+.news-item p {
+  margin-bottom: 0;
+}
+
+
+
+aside {
+  border-right: 1px solid #d4d8cf;
+  padding-right: 24px;
+}
+
+aside .side-box {
+  margin-bottom: 28px;
+}
+
+aside h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+aside ul {
+  list-style: none;
+  margin-left: 0;
+}
+
+aside li {
+  margin-bottom: 4px;
+}
+
+aside p {
+  font-size: 14px;
+}
+
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.tags li {
+  color: #2b5c99;
+  font-size: 14px;
+}
+
+.tags li:hover {
+  color: #b5540a;
+  text-decoration: underline;
+}
+
+
+/* ===== Footer (CSS Grid) ===== */
+.site-footer {
+  background-color: #1e3357;
+  color: #e8eef7;
+  padding: 35px 20px 20px 20px;
+  margin-top: 40px;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+}
+
+.site-footer h3 {
+  color: white;
+}
+
+.site-footer a {
+  color: #ffd98a;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin-left: 0;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid #4a6590;
+}
+
+
+/* ===== Tablet (screens up to 900px wide) ===== */
+@media (max-width: 900px) {
+
+  /* one column: sidebar goes back under the main content */
+  .page {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  aside {
+    order: 0;
+    border-right: none;
+    border-top: 1px solid #d4d8cf;
+    padding-right: 0;
+    padding-top: 24px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 36px;
+  }
+
+  aside .side-box {
+    flex: 1 1 180px;
+    margin-bottom: 0;
+  }
+
+  /* 2 columns of cards instead of 3 */
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ===== Mobile (screens up to 600px wide) ===== */
+@media (max-width: 600px) {
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .site-header h1 {
+    font-size: 30px;
+  }
+
+  /* nav links stack in a column */
+  .main-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 6px 20px;
+  }
+
+  .main-nav a {
+    padding: 8px 0;
+  }
+
+  .page {
+    padding: 0 16px;
+    margin: 20px auto;
+  }
+
+  /* one card per row */
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+
+/* ===== Audio (YouTube player hidden, only sound) ===== */
+.audio-hidden {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.audio-controls {
+  display: flex;
+  gap: 10px;
+}
+
+
+/* ===== Week 4: buttons ===== */
+button {
+  background-color: #2b4c7e;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #b5540a;
+}
+
+
+/* ===== Week 4: search and filter form ===== */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* ===== Week 4: add and edit form ===== */
+form input[type="text"],
+form input[type="number"],
+form input[type="search"],
+form input[type="password"],
+form input[type="file"],
+form select,
+form textarea {
+  padding: 8px;
+  border: 1px solid #b9beb3;
+  border-radius: 4px;
+  background-color: white;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+form label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+form label + input,
+form label + select,
+form label + textarea {
+  width: 100%;
+  max-width: 500px;
+}
+
+.form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-note {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.preview {
+  max-width: 200px;
+  border-radius: 4px;
+}
+
+
+/* ===== Week 4: messages ===== */
+.errors,
+.error {
+  background-color: #fdecea;
+  color: #8a1c1c;
+  border: 1px solid #f0c4c0;
+  border-radius: 4px;
+  padding: 10px 14px 10px 30px;
+  margin-bottom: 14px;
+  max-width: 500px;
+}
+
+.error {
+  padding-left: 14px;
+}
+
+
+/* ===== Week 4: Edit / Delete links on cards ===== */
+.actions {
+  margin-top: 8px;
+  margin-bottom: 0;
+  display: flex;
+  gap: 14px;
+}
+
+
+/* ===== Week 4: pagination ===== */
+.pagination {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pagination a,
+.pagination .current {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid #d4d8cf;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.pagination .current {
+  background-color: #2b4c7e;
+  border-color: #2b4c7e;
+  color: white;
+}
+
+/* boxes around the course cards */
+.course {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.course-text {
+  padding: 10px 12px 12px;
+}
+
+/* login and register forms */
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+}
